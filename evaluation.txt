@@ -1,0 +1,14 @@
+1000 reports
+Category              TP    FP    FN    F1
+Cardiomegaly           94    22    23 0.807
+Lung Lesion            10     4    19 0.465
+Airspace Opacity      376    22    57 0.905
+Edema                 171    66    22 0.795
+Consolidation          52   136     5 0.424
+Pneumonia              28    64     1 0.463
+Atelectasis           132   135    12 0.642
+Pneumothorax           40    35     7 0.656
+Pleural Effusion      277    66    25 0.859
+Pleural Other          18    11    11 0.621
+Fracture               35     4     7 0.864
+Macro F1 0.682

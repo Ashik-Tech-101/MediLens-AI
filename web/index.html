@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icons.svg"><title>MEDILENS AI – WEB-BASED MEDICAL REPORT ANALYSIS</title>
+<link rel="stylesheet" href="style.css"><script defer src="tesseract.min.js"></script><script defer src="atlas.js"></script><script defer src="viewer.js"></script><script defer src="app.js"></script><script defer src="tracker.js"></script></head>
+<body>
+<header><div class="wide flex"><div class="logo"><i data-i="scan-heart"></i>MediLens <strong>AI</strong></div>
+<nav><button data-page="analyzer"><i data-i="scan-line"></i>Analyzer</button><button data-page="tracker"><i data-i="chart-no-axes-combined"></i>Tracker</button><button data-page="reports"><i data-i="files"></i>Reports</button><button data-page="about"><i data-i="user-round"></i>About me</button></nav>
+<div class="right flex"><button id="help" title="Guide" aria-label="Guide"><i data-i="circle-help"></i></button><button id="profile" title="About Ashik"><img src="ashik.png" alt="Ashik"></button></div></div></header>
+<main class="wide">
+<section id="analyzer">
+<div class="pagehead"><div><h1>Report analyzer</h1></div><span class="secure"><i data-i="shield-check"></i>Processed locally</span></div>
+<div class="two">
+<article class="input">
+<div class="title"><b><i data-i="file-text"></i></b><h2>Report input</h2><select id="sample" aria-label="Choose a sample report"><option value="">Try a sample</option><option>Chest report</option><option>Metabolic panel</option><option>Neurology</option><option>Renal panel</option><option>Blood test</option><option>Malaria</option></select><details class="options"><summary aria-label="PDF settings" title="PDF settings"><i data-i="settings-2"></i></summary><label class="ocr"><input type="checkbox" id="force"> Read all PDF pages as scans</label></details></div>
+<button class="drop" id="upload"><i data-i="file-up"></i><span><strong>Upload reports</strong> or drag files here<br><sub>PDF, image or TXT · 20 MB per file</sub></span></button><input id="files" type="file" multiple accept=".pdf,.txt,.png,.jpg,.jpeg,.webp" hidden>
+<div id="queue" hidden></div><div id="progress" role="status"></div>
+<div class="flex field"><label for="text">Text</label><span class="badge blue" id="source">Sample</span><button class="right" id="clear" aria-label="Clear report" title="Clear report"><i data-i="trash-2"></i></button></div>
+<textarea id="text" autocomplete="off" spellcheck="false" maxlength="60000" placeholder="Paste a de-identified report here or upload a document above…"></textarea>
+<div class="actions"><label>Report date<input type="date" id="date" required></label><button class="primary" id="run"><i data-i="scan-line"></i>Analyze report</button></div>
+</article>
+<article id="viewer" class="viewer resting" aria-label="Report illustration">
+<svg viewBox="0 0 600 460" preserveAspectRatio="none" aria-hidden="true"></svg>
+<h2 id="organTitle" aria-live="polite"></h2>
+<div class="art"><img id="organ" alt="" draggable="false"></div>
+</article></div>
+<article class="findings"><div class="title"><b><i data-i="activity"></i></b><h2>Report insights</h2><button id="export" aria-label="Export report" title="Export report" class="secondary"><i data-i="download"></i>Export</button><button id="save" class="primary"><i data-i="plus"></i>Add to tracker</button></div>
+<div id="tabs"></div><div id="rows" aria-live="polite"></div></article></section>
+<section id="tracker" hidden></section><section id="reports" hidden></section>
+<section id="about" hidden><div class="pagehead"><div><h1>About me</h1></div></div>
+<article class="bio"><div class="portrait"><img src="ashik.png" alt="Ashik Kumar Sahu"></div><div><small>B.TECH STUDENT &nbsp; / &nbsp; CSE – AIML</small><h1 aria-label="ASHIK KUMAR SAHU">Ashik Kumar Sahu</h1><p>B.Tech in Computer Science and Engineering<br>Artificial Intelligence &amp; Machine Learning</p><p class="flex"><i data-i="graduation-cap"></i>LNCT Group · Bhopal, M.P.</p><div class="flex"><a class="primary" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/ashiktech101/">LinkedIn <i data-i="arrow-up-right"></i></a><a class="secondary" target="_blank" rel="noopener noreferrer" href="https://github.com/Ashik-Tech-101">GitHub <i data-i="arrow-up-right"></i></a></div></div></article>
+<div class="two about"><article><b><i data-i="scan-heart"></i></b><h2>About the project</h2><p>I built MEDILENS AI to make medical reports easier to explore. You can check the sentence behind each term, explore anatomical illustrations and compare lab values across visits.</p><button class="link" data-page="analyzer">Explore the analyzer →</button></article><article><b><i data-i="shield-check"></i></b><h2>How it works</h2><p>Text recognition runs locally. The analyzer matches medical terms and flags context such as negation or uncertainty so you can check each result against the report.</p><button class="link" id="method">Read the guide →</button></article></div></section>
+<footer><i data-i="info"></i>For education only. Report mentions and illustrations are not diagnoses. Verify findings with a clinician.</footer></main>
+<dialog><div class="title"><h2 id="dt"></h2><button id="close" aria-label="Close"><i data-i="x"></i></button></div><div id="db"></div></dialog><aside role="status" hidden id="toast"></aside>
+</body></html>
