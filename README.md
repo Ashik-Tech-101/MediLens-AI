@@ -9,6 +9,21 @@ Extract the ZIP to a writable folder. Double-click Start.cmd and keep the termin
 
 Command-line alternative: python -B launch.py --open
 
+## Run on Streamlit
+
+The basic Streamlit interface analyzes pasted report text or UTF-8 `.txt` files:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+```
+
+To deploy with Streamlit Community Cloud, first push this repository to GitHub,
+then create an app from that repository and set `streamlit_app.py` as the entry
+point. Streamlit processes submitted report text on its hosted runtime. Use
+de-identified reports only; do not submit identifying health information. This
+basic interface does not include the local web app's PDF/OCR input or tracker.
+
 ## Review documents
 
 Use only de-identified English reports for one person at a time. The initial example is synthetic. Paste text or upload up to 12 files at once. Supported inputs are UTF-8 TXT, PDF (up to 20 pages), JPEG, PNG and WebP. Each file is limited to 20 MB and each report to 60,000 characters. Combine multiple pages of one report into a single PDF.
