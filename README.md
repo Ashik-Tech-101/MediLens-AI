@@ -24,6 +24,14 @@ point. Streamlit processes submitted report text on its hosted runtime. Use
 de-identified reports only; do not submit identifying health information. This
 basic interface does not include the local web app's PDF/OCR input or tracker.
 
+## Deploy on Render
+
+The root `render.yaml` defines a free Python web service for this Streamlit app.
+In Render, create a Blueprint from this GitHub repository and deploy the
+`medilens-ai` service. The free service may sleep when idle and take time to
+wake. Report text is processed on the hosted service; submit de-identified text
+only.
+
 ## Review documents
 
 Use only de-identified English reports for one person at a time. The initial example is synthetic. Paste text or upload up to 12 files at once. Supported inputs are UTF-8 TXT, PDF (up to 20 pages), JPEG, PNG and WebP. Each file is limited to 20 MB and each report to 60,000 characters. Combine multiple pages of one report into a single PDF.
