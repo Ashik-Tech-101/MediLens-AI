@@ -6,7 +6,7 @@ from pathlib import Path
 import streamlit as st
 
 
-st.set_page_config(page_title="MEDILENS AI", page_icon="🩺", layout="wide")
+st.set_page_config(page_title="MEDILENS AI", page_icon="🩺")
 
 
 @st.cache_resource
@@ -30,10 +30,9 @@ from extract import extended
 st.title("MEDILENS AI")
 st.caption("Medical report text analysis for education and research.")
 st.warning(
-    "This hosted app sends report text to its Streamlit runtime for processing. "
-    "Use de-identified text only; do not submit names, dates of birth, or other "
-    "identifying health information. Verify every result against the original "
-    "report with a qualified clinician."
+    "This hosted app processes report text on Streamlit's runtime. Use "
+    "de-identified text only; never submit identifying health information. "
+    "Verify results with a qualified clinician."
 )
 
 input_mode = st.radio(
