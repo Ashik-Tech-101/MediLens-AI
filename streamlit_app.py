@@ -15,6 +15,8 @@ def prepare_nltk_data():
     data_dir = Path(tempfile.mkdtemp(prefix="medilens-nltk-"))
     os.chmod(data_dir, 0o700)
     shutil.copytree(source, data_dir / "tokenizers" / "punkt_tab")
+    for path in data_dir.rglob("*"):
+        os.chmod(path, 0o700 if path.is_dir() else 0o600)
     os.environ["MEDILENS_NLTK_DATA"] = str(data_dir)
     return data_dir
 
