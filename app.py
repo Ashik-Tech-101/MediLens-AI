@@ -1,5 +1,5 @@
 """Local HTTP adapter for the repository's cleaned-text classifier."""
-import json, sys, webbrowser
+import json, os, sys, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -8,7 +8,7 @@ import rules
 from extract import extended
 
 ROOT = Path(__file__).resolve().parent
-nltk.data.path.insert(0, str(ROOT / "data"))
+nltk.data.path.insert(0, os.environ.get("MEDILENS_NLTK_DATA", str(ROOT / "data")))
 rules.mentions = rules.get_dict(ROOT / "backend/NegBio/negbio/chexpert/phrases/mention")
 nltk.sent_tokenize("Ready.")
 

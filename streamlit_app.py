@@ -1,10 +1,30 @@
+import os
+import shutil
+import tempfile
+from pathlib import Path
+
 import streamlit as st
+
+
+st.set_page_config(page_title="MEDILENS AI", page_icon="🩺", layout="wide")
+
+
+@st.cache_resource
+def prepare_nltk_data():
+    source = Path(__file__).resolve().parent / "data" / "tokenizers" / "punkt_tab"
+    data_dir = Path(tempfile.mkdtemp(prefix="medilens-nltk-"))
+    os.chmod(data_dir, 0o700)
+    shutil.copytree(source, data_dir / "tokenizers" / "punkt_tab")
+    os.environ["MEDILENS_NLTK_DATA"] = str(data_dir)
+    return data_dir
+
+
+prepare_nltk_data()
 
 from app import analyze
 from extract import extended
 
 
-st.set_page_config(page_title="MEDILENS AI", page_icon="🩺", layout="wide")
 st.title("MEDILENS AI")
 st.caption("Medical report text analysis for education and research.")
 st.warning(
